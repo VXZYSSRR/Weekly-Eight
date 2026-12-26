@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Weekly Five</title>
+<meta name="claude:search" content="A dark weekly game showcase with a countdown to the next lineup. Visitors browse five featured games and open the Steam listings.">
+<style>
+:root{color-scheme:dark;--bg:#0a0a0b;--side:#0e0e10;--panel:#111113;--panel2:#18181b;--line:#ffffff12;--line2:#ffffff22;--text:#ececef;--muted:#86868f;--accent:#b8b8b8;--ink:#111}
+*{box-sizing:border-box}[hidden]{display:none!important}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--text);font:13px/1.45 -apple-system,BlinkMacSystemFont,"SF Pro Text",Inter,"Segoe UI",system-ui,sans-serif;-webkit-font-smoothing:antialiased;display:flex}
+aside{width:232px;flex-shrink:0;background:var(--side);border-right:1px solid var(--line);padding:12px 10px;display:flex;flex-direction:column;gap:2px}
+.brand{display:flex;align-items:center;gap:9px;padding:4px 8px 14px;font-size:15px;font-weight:700;letter-spacing:-.03em}.brand svg{width:20px;height:20px;fill:var(--accent);fill-opacity:.5}
+aside button{font:inherit;display:flex;align-items:center;gap:10px;height:24px;flex-shrink:0;padding:0 8px;border:0;border-radius:7px;background:none;color:#b4b4bc;text-align:left;cursor:pointer;white-space:nowrap}
+aside button:hover{background:#ffffff0a;color:var(--text)}aside button.on{background:#ffffff12;color:var(--text)}
+aside button svg{width:16px;height:16px;flex-shrink:0;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+#settings{margin-top:auto}
+.main{flex:1;min-width:0;display:flex;flex-direction:column}
+#games{flex:1;overflow:auto;padding:14px;display:flex;flex-direction:column;gap:12px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;flex-shrink:0}
+.ph{min-height:42px;display:flex;align-items:center;gap:8px;padding:0 14px;border-bottom:1px solid var(--line)}
+h2{margin:0;font-size:13px;font-weight:600;letter-spacing:-.01em}.sub{color:var(--muted);font-size:12px}
+.pill{margin-left:auto;font-size:11px;color:var(--muted);background:#ffffff0a;border-radius:99px;padding:1px 8px;white-space:nowrap}
+.pb{padding:14px}
+.clock{display:flex;gap:22px;margin-bottom:10px;color:var(--muted);font-size:11px}.clock b{color:var(--text);font-size:20px;font-weight:600;font-variant-numeric:tabular-nums;margin-right:2px}
+.bar{height:4px;background:#ffffff0a;border-radius:99px;overflow:hidden}.bar i{display:block;height:100%;background:var(--accent)}
+#list{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.item{display:flex;flex-direction:column;gap:8px;padding:8px;border:1px solid var(--line);border-radius:8px;background:var(--panel2);color:var(--text);text-decoration:none;font-size:12px;font-weight:600}
+.item:hover{border-color:var(--line2)}
+.item img,.item i{display:block;width:100%;aspect-ratio:2/3;object-fit:cover;border-radius:6px;background:var(--c)}
+.item small{display:inline-flex;justify-content:center;align-items:center;height:22px;margin-top:auto;border-radius:8px;background:var(--accent);color:var(--ink);font-size:12px}
+iframe{flex:1;width:100%;border:0;min-height:0}
+@media(max-width:640px){body{flex-direction:column}aside{width:auto;flex-direction:row;align-items:center;overflow-x:auto;border-right:0;border-bottom:1px solid var(--line)}.brand{padding:0 8px}#settings{margin:0}aside button{height:32px}}
+#games::before{content:"";height:48px;margin:-14px -14px 2px;border-bottom:1px solid var(--line);flex-shrink:0}
+/* bottom bar */
+body{flex-direction:column}.main{order:1;min-height:0}
+aside{order:2;flex:none;flex-direction:row;align-items:center;gap:0;width:min(280px,calc(100% - 28px));height:46px;padding:4px;margin:0 auto calc(10px + env(safe-area-inset-bottom));border-radius:99px;background:#ffffff0f;border:1px solid var(--line);-webkit-backdrop-filter:blur(22px) saturate(1.2);backdrop-filter:blur(22px) saturate(1.2);box-shadow:inset 0 1px 0 #ffffff38,inset 0 -1px 0 var(--line),0 8px 28px #0008;overflow:visible}
+.brand{display:none}
+aside button,#settings{flex:1;height:100%;margin:0;padding:0;display:grid;place-items:center;border-radius:99px;color:var(--text)}
+aside button svg{width:21px;height:21px;stroke-width:2}
+aside button.on{background:#ffffff10;box-shadow:inset 0 1px 0 #ffffff38}aside button.on svg{stroke-width:2.4}
+#games::before{display:none}
+@media(max-width:480px){.ph .sub{display:none}}
+/* centred lineup, two tabs */
+aside{width:min(150px,calc(100% - 28px))}
+#games{justify-content:safe center;align-items:center}
+#games>.panel{width:min(850px,100%)}
+.clock{justify-content:center}
+#list{display:flex;flex-wrap:wrap;justify-content:center}
+.item{width:150px}
+@media(max-width:480px){.item{width:calc(50% - 4px)}}
+/* one border per poster, no outer box */
+#games>.panel:has(#list){background:none;border:0}
+#games>.panel:has(#list)>.ph{display:none}
+#games>.panel:has(#list)>.pb{padding:0}
+.item{padding:0;gap:0;overflow:hidden}
+.item img,.item i{border-radius:0}
+.item span{padding:8px}
+.item small{margin:auto 8px 8px}
+/* artwork only */
+.item span,.item small{display:none}
+.item{border-radius:10px;align-self:flex-start}
+/* bigger posters */
+#games>.panel:has(#list){width:100%}
+#list{gap:12px}
+@media(min-width:481px){.item{width:clamp(145px,min(14.4vw,37.5vh),355px)}}
+/* countdown in the menu bar */
+aside{width:max-content;max-width:calc(100% - 28px)}
+aside button{flex:none;width:66px}
+aside .clock{margin:0 0 0 6px;padding:0 12px;gap:8px;border-left:1px solid var(--line2);height:24px;align-items:center;white-space:nowrap;font-size:11px}
+aside .clock b{font-size:13px;display:inline-block;min-width:2ch;text-align:right}
+@media(max-width:480px){.item{width:calc(50% - 6px)}}
+/* two rows of four */
+#list{display:grid;grid-template-columns:repeat(4,min(22vw,27vh,320px));justify-content:center;gap:12px}
+#list .item{width:auto}
+@media(max-width:640px){#list{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* corner pill */
+.cover{position:relative;border-radius:6px;overflow:hidden}
+.pill{position:absolute;top:8px;left:8px;display:flex;flex-direction:column;gap:4px;padding:4px;border-radius:99px;background:#0006;border:1px solid #fff2;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);opacity:0;transform:translateY(-6px);pointer-events:none;transition:opacity .3s ease,transform .3s ease}
+.pill a{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;color:#fff;transition:background-color .2s}
+.pill a:hover,.pill a:focus-visible{background:#ffffff33}
+.pill svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.cover .pill img{width:20px;height:20px;aspect-ratio:1;background:none;border-radius:50%}
+.cover.open .pill,.cover:has(:focus-visible) .pill{opacity:1;transform:none;pointer-events:auto}
+/* circle, then slide down */
+.pill{box-sizing:border-box;width:34px;height:34px;padding:3px;gap:2px;overflow:hidden;transform:scale(.6);transition:opacity .2s ease,transform .25s ease,height .25s ease}
+.pill a{flex:none;width:26px;height:26px}.pill .shop{order:-1}
+.pill .get{opacity:0;transform:translateY(-10px);transition:opacity .2s,transform .3s}
+.pill svg{width:16px;height:16px}.cover .pill img{width:18px;height:18px}
+.cover.open .pill,.cover:has(:focus-visible) .pill{height:62px;transform:none;transition:opacity .2s ease,transform .25s ease,height .28s ease .18s}
+.cover.open .pill .get,.cover:has(:focus-visible) .pill .get{opacity:1;transform:none;transition-delay:.22s}
+/* horizontal */
+.pill{flex-direction:row}
+.pill .get{transform:translateX(-10px)}
+.cover.open .pill,.cover:has(:focus-visible) .pill{height:34px;width:62px;transition:opacity .2s ease,transform .25s ease,width .28s ease .18s}
+.pill{transition:opacity .2s ease,transform .25s ease,width .25s ease}
+.pill{top:auto;bottom:8px}
+aside{justify-content:center;width:max-content}aside .clock{margin:0;padding:0 18px;border:0}
+</style>
+</head>
+<body>
+<aside>
+<div class="clock" role="timer" aria-label="Time until the next lineup"><span><b id="d">0</b>d</span><span><b id="h">0</b>h</span><span><b id="m">0</b>m</span><span><b id="s">0</b>s</span></div>
+</aside>
+<div class="main">
+<div id="games">
+<section class="panel"><div class="ph"><h2>This week’s games</h2><span class="sub">Opens in the Steam store</span><span class="pill">8 games</span></div><div class="pb"><div id="list"></div></div></section>
+</div>
+</div>
+
+<script>
+var games=[["Grand Theft Auto V Enhanced","#2f7d4f"],["Red Dead Redemption 2","#9b2c2c"],["Cyberpunk 2077","#8a7a00"],["Elden Ring","#8a5a16"],["Call of Duty: Modern Warfare 4","#2b5c8a"],["The Witcher 3: Wild Hunt Remastered","#6b1f1f"],["Ghost of Tsushima Director’s Cut","#7a3b1d"],["Assassin’s Creed Black Flag Resynced","#1f5c66"]];
+// Steam app ID for each poster (the number in the game's store page address)
+var ids={"Grand Theft Auto V Enhanced":3240220,"Red Dead Redemption 2":1174180,"Cyberpunk 2077":1091500,"Elden Ring":1245620,"Call of Duty: Modern Warfare 4":4435490,"The Witcher 3: Wild Hunt Remastered":292030,"Ghost of Tsushima Director’s Cut":2215430,"Assassin’s Creed Black Flag Resynced":3751950};
+// DriveSeed download link for each poster
+var dl={"Grand Theft Auto V Enhanced":"https://driveseed.org/file/JCVGXmFFWf91C85GPfFm","Red Dead Redemption 2":"https://driveseed.org/file/GGkRujLBKzpbO8G0RXHR","Cyberpunk 2077":"https://driveseed.org/file/BmF1DUZYQCFsbjfFsjay","Elden Ring":"https://driveseed.org/file/BSNMXbEHyGIfISe0IA0o","Call of Duty: Modern Warfare 4":"https://driveseed.org/file/2OjiOyB8Fu1nrxYKwtIp","The Witcher 3: Wild Hunt Remastered":"https://driveseed.org/file/f8SoAJSW3PDVBWogEG80","Ghost of Tsushima Director’s Cut":"https://driveseed.org/file/yPLNAn8Z7nRz4xBgCPvl","Assassin’s Creed Black Flag Resynced":"https://driveseed.org/file/xjlrV2DdlIZmRsVj0TXE"};
+var start=Date.parse("2026-12-26T00:00:00+10:00"),week=6048e5;
+function $(i){return document.getElementById(i)}
+games.forEach(function(g){var a=document.createElement("a"),n=document.createElement("span"),v=document.createElement("small");a.className="item";a.style.setProperty("--c",g[1]);n.textContent=g[0];v.textContent="View";var img=document.createElement(ids[g[0]]?"img":"i");if(ids[g[0]]){img.alt="";img.src=ids[g[0]]===3751950?"https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/3751950/36a1644b03afce1a648ab90b232196609e827539/library_capsule_2x.jpg":ids[g[0]]===4435490?"https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/4435490/c71bc2cb60e440d1a0d2435d0c06c4d4a4050edf/library_capsule_2x.jpg":"https://cdn.cloudflare.steamstatic.com/steam/apps/"+ids[g[0]]+"/library_600x900.jpg";img.onerror=function(){if(g[0].indexOf("Modern Warfare")>-1&&!this.dataset.local){this.dataset.local=1;this.src="mw4.jpg";return}if(ids[g[0]]===3751950&&!this.dataset.local){this.dataset.local=1;this.src="https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/3751950/36a1644b03afce1a648ab90b232196609e827539/library_capsule.jpg";return}this.replaceWith(document.createElement("i"))}}a.append(img,n,v);a.title=g[0];a.setAttribute("aria-label",g[0]);a.href=ids[g[0]]?"https://store.steampowered.com/app/"+ids[g[0]]+"/":"https://store.steampowered.com/search/?term="+encodeURIComponent(g[0]);a.target="_blank";a.rel="noopener";$("list").append(a)});
+document.querySelectorAll("#list .item").forEach(function(a){
+  var name=a.title,url=dl[name],box=document.createElement("div"),cover=document.createElement("div");
+  box.className="item";box.style.cssText=a.style.cssText;box.title=name;cover.className="cover";cover.tabIndex=0;
+  cover.append(a.firstElementChild);
+  function link(cls,label,href,path){var l=document.createElement("a");l.className=cls;l.href=href;l.setAttribute("aria-label",label+": "+name);l.title=label;l.innerHTML='<svg viewBox="0 0 24 24">'+path+'</svg>';cover.append(l);return l}
+  if(url){var get=link("get","Download",url,'<path d="M12 3v12m0 0-5-5m5 5 5-5M4 21h16"/>');get.target="_blank";get.rel="noopener"}
+  var shop=link("shop","View on Steam",a.href,'');shop.innerHTML='<img src="https://store.steampowered.com/favicon.ico" alt="">';shop.target="_blank";shop.rel="noopener";
+  var pill=document.createElement("div");pill.className="pill";pill.append(...cover.querySelectorAll("a"));cover.append(pill);box.append(cover,a.querySelector("span"));a.replaceWith(box);
+});
+var offset=0;
+fetch(location.href,{method:"HEAD",cache:"no-store"}).then(function(r){var d=Date.parse(r.headers.get("date"));if(d){offset=d-Date.now();tick()}}).catch(function(){});
+function tick(){
+  var left=week-((((Date.now()+offset-start)%week)+week)%week);var s=Math.floor(left/1000);
+  $("d").textContent=Math.floor(s/86400);$("h").textContent=Math.floor(s/3600)%24;$("m").textContent=Math.floor(s/60)%60;$("s").textContent=s%60;
+}
+tick();setInterval(tick,1000);
+</script>
+<script>
+(function(){
+  var covers=document.querySelectorAll("#list .cover");
+  function only(c){covers.forEach(function(o){o.classList.toggle("open",o===c)})}
+  covers.forEach(function(c){
+    c.addEventListener("pointerenter",function(e){if(e.pointerType==="mouse")only(c)});
+    c.addEventListener("pointerleave",function(e){if(e.pointerType==="mouse")c.classList.remove("open")});
+    c.addEventListener("click",function(){only(c)});
+  });
+  document.addEventListener("click",function(e){if(!e.target.closest("#list .cover"))only(null)});
+})();
+</script>
+</body>
+</html>
